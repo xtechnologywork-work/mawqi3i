@@ -1,0 +1,8 @@
+{
+  "name": "mawqi3i",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "dependencies": { "@netlify/blobs": "^10.0.0" },
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test" }
+}

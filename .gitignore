@@ -1,0 +1,10 @@
+data/
+.env
+node_modules/
+.taste-skill/
+.DS_Store
+.netlify/
+.claude/
+*.db
+*.db-wal
+*.db-shm
