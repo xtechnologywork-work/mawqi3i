@@ -28,6 +28,11 @@ npx netlify-cli deploy --build --prod
 
 Then open `https://YOUR-SITE.netlify.app/admin` straight away and create your super admin.
 
+Optional: Meta (Facebook) Pixel for your ads. Put your Pixel ID in `META_PIXEL_ID`. It runs on the home page only.
+```bash
+npx netlify-cli env:set META_PIXEL_ID "1204262092541108"
+```
+
 ## Check after the first deploy
 1. The home page and `/ar` open.
 2. Send a test request, find it in the CRM and open its preview.

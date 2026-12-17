@@ -65,3 +65,16 @@ test('admin refuses to run without a setup code', async () => {
   const bare = createHandler(() => fakeStore(), {});
   assert.equal((await bare(new Request(`${base}/admin`))).status, 500);
 });
+
+test('the Meta Pixel loads on the home page only when configured', async () => {
+  const off = await get('/');
+  assert.ok(!(await off.text()).includes('pixel.js'));
+  assert.ok(!off.headers.get('content-security-policy').includes('facebook'));
+  const on = createHandler(() => fakeStore(), { META_PIXEL_ID: '1204262092541108' });
+  const page = await on(new Request(`${base}/`));
+  assert.match(await page.text(), /pixel\.js" data-id="1204262092541108"/);
+  assert.match(page.headers.get('content-security-policy'), /script-src 'self' https:\/\/connect\.facebook\.net/);
+  assert.ok(!(await (await on(new Request(`${base}/admin/login`))).headers.get('content-security-policy') ?? '').includes('facebook'));
+  assert.match(await (await on(new Request(`${base}/privacy`))).text(), /Meta Pixel/);
+  assert.ok(!(await (await on(new Request(`${base}/?x=1`, { method: 'GET' }))).text()).includes('fbq(\'init\', \'<'));
+});

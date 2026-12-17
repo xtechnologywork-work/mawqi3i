@@ -49,6 +49,7 @@ form.addEventListener('submit', async (e) => {
       return form.elements[errors[0]].focus();
     }
     if (!res.ok) throw new Error(res.status === 429 ? copy.err.limit : copy.err.net);
+    window.fbq?.('track', 'Lead');
     form.reset();
     form.hidden = true;
     $('#done').hidden = false;

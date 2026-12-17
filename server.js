@@ -16,12 +16,12 @@ const BASE = (env.BASE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
 const SETUP_CODE = env.SETUP_CODE || randomBytes(9).toString('base64url');
 const db = openDb(env.DATA_DIR || join(root, 'data'));
 const handle = createApp({
-  db, base: BASE, setupCode: SETUP_CODE, webhook: env.NOTIFY_WEBHOOK_URL, trustProxy: Boolean(env.TRUST_PROXY),
+  db, base: BASE, setupCode: SETUP_CODE, webhook: env.NOTIFY_WEBHOOK_URL, pixel: env.META_PIXEL_ID, trustProxy: Boolean(env.TRUST_PROXY),
   whatsapp: (env.MAWQI3I_WHATSAPP || '').replace(/\D/g, ''),
 });
 
 const TYPES = { '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png' };
-const STATIC = ['/styles.css', '/app.js', '/preview.js', '/crm.css', '/crm.js', '/assets/logo.png', '/assets/icon.png'];
+const STATIC = ['/styles.css', '/app.js', '/preview.js', '/pixel.js', '/crm.css', '/crm.js', '/assets/logo.png', '/assets/icon.png'];
 
 export const server = http.createServer(async (req, res) => {
   const later = [];
